@@ -933,6 +933,9 @@ The accompanying Lean 4 project uses Mathlib v4.37.1. The formal
 definitions use zero extension to $[1,u]$. At $v=i$ the zero
 coefficient contributes zero under Lean's convention for division.
 The remaining terms coincide with the original finite sums.
+Both bounds of Theorem~\ref{th:main} are kernel-checked.
+The statements using real logarithms are
+\texttt{lower\_logarithmic} and \texttt{upper\_logarithmic}.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.12}
@@ -962,8 +965,8 @@ in Lemma~\ref{lem:lift}(1) for the 23 finite systems.\\
 \texttt{Assembly} &
 Lemma~\ref{lem:bez}, closure, height and positive mass adjustment.\\
 \raggedright\texttt{Reduction}, \texttt{Scaling}, \texttt{Family} &
-The reduction in Remark~\ref{rem:certificate}, the conditional limit
-given the local data and the exponent shift in \eqref{eq:D}.\\
+The reduction in Remark~\ref{rem:certificate}, assembly from local
+data and the exponent shift in \eqref{eq:D}.\\
 \texttt{Omitted} &
 Prime coverage and subexponential cost for the two excluded intervals.\\
 \texttt{Obstruction} &
@@ -975,7 +978,11 @@ an upper bound on the height.\\
 \end{tabular}
 \end{center}
 
-\subsection{The inputs to the formal upper bound}
+\subsection{The formal upper bound}
+The theorem \texttt{sharp\_upper} proves \eqref{eq:upper} with
+$C=406$. It has no auxiliary hypotheses. We describe the intermediate
+reduction and how the formal proof supplies its inputs.
+
 The theorem \texttt{sharp\_from\_tasks} takes a cutoff $K\to\infty$,
 $K=o(n)$. At each sufficiently large level it requires a positive-mass
 admissible vector, the seed of Remark~\ref{rem:certificate}, and one
@@ -985,7 +992,11 @@ by $p$ otherwise. Lean forms the family and proves $\log E=o(u)$ for
 $E=(\Pi(K)\Pi(m+K)/\Pi(m))^2$. In the paper one can take $K$ to be
 the maximum of $\lceil\sqrt{2u}\rceil$ and the gaps $p-m$ for primes
 failing \eqref{eq:room}, by the cycle count in Section~4.
-The heights and $u+1$ must have a common bound $H\le e^{Cu}$.
+The formal cutoff uses $\lfloor\sqrt u\rfloor$ and takes the maximum
+gap over all integers in the middle interval failing the room condition.
+The cycle estimate gives the required limit in this form as well.
+The component heights and $u+1$ have a common bound
+$H=2^{21u}\ell_u^3\le e^{29u}$ for sufficiently large $u$.
 
 Here is the quantitative estimate used by Lean. Take
 $R=\max(H,2,\ell_u^2)$ and scale all moments by $B=\ell_u^2$.
@@ -995,7 +1006,7 @@ $R^9$. For the positive-mass adjustment in Section~\ref{sec:assemble},
 use $A=\gcd_i(BJ(w_i))$. We have $A\le R^2$, $b_0\le R$ and
 $|a_0|\le R^2$. The resulting height is bounded by
 \[
- R^4+(1+R^3)R^9\le R^{14}\le\exp(14\max(C,4)u)
+ R^4+(1+R^3)R^9\le R^{14}\le\exp(406u)
 \]
 for all sufficiently large $u$. This choice of $B$ need not be minimal.
 The reduction in Remark~\ref{rem:certificate} applies to the reduced
@@ -1009,11 +1020,25 @@ with mass and logarithm zero. It proves that $p^2J$ is a unit, that
 $S_i=0$ at multiples of $p$ through $m$, and that $S_i/p$ is integral
 at $p$ for every $i\le m$.
 
-Completing the construction of the input families in Sections~3--6
-still requires the paper proofs of the interpolation height and valuation
-estimates, the cycle argument, the general finite difference construction,
-the rank argument and the lifts. The only finite computation needed
-for the proof is the short-system test in Lemma~\ref{lem:short}.
+For the general construction, \texttt{Grid} and \texttt{Dyadic}
+use finite differences and binomial polynomials. The resulting integer
+interpolation in \texttt{Correction} and \texttt{Lift} needs only
+$S_i\in p^2\loc$ in the second case of Lemma~\ref{lem:lift}.
+The modules \texttt{Cycles} and \texttt{Middle} handle the cycle
+estimate and the paired nodes, and \texttt{ShortAll} extends the
+rescaling argument to arbitrary short-system lengths.
+
+For the six ranges in Section~\ref{sec:rank}, the formal proof first
+cancels the logarithm profile by subtracting a copy of the short vector
+rescaled by $3n+1$. This preserves zero mass. The moment corrections
+then use columns with zero logarithm. A functional annihilating these
+columns satisfies the doubling and tripling relations, by testing
+four-term vectors $e_a-e_b-e_c+e_d$ with $ad=bc$.
+The modules \texttt{Common}, \texttt{OneBelow} and \texttt{TwoPoles}
+eliminate its coefficients over $\Fp$. The theorem
+\texttt{full\_input} combines the cases. Lifting the transformed
+rows modulo $p^3$ suffices to put all $S_i$ in $p^2\loc$ before
+the exact interpolation step.
 
 \subsection{An exactly verified example}
 The program \texttt{construct.py} at $n=3$ gives

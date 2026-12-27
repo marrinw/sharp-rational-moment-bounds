@@ -66,12 +66,13 @@ lemma rescale_rest {B u p i : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
   push_cast
   ring
 
-/-- The data required before applying the first lifting criterion in Lemma 3.3. -/
-theorem rescale_start {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
-    {z : Vec} (hz : Admissible B (m/p) z) (hq : Q B z = 0) :
+/-- Rescaling also transports a prescribed nonzero logarithm profile. -/
+theorem rescale_data {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
+    {z : Vec} (hs : ∀ b ∈ Icc 1 B, b ≤ m/p → z b = 0)
+    (hmom : ∀ d ≤ m/p, S B d z = 0) (hq : Q B z = 0) :
     let w := rescale B p z
     (∀ v ∈ Icc 1 u, v ≤ m → w v = 0) ∧ Q u w = 0 ∧
-    (∀ q : ℕ, q.Prime → L u q w = 0) ∧ height u w ≤ height B z ∧
+    (∀ q : ℕ, q.Prime → L u q w = L B q z) ∧ height u w ≤ height B z ∧
     (p:ℚ)^2 * J u w = J B z ∧
     (∀ i ≤ m, p ∣ i → S u i w = 0) ∧
     (∀ i ≤ m, Local p (S u i w / (p:ℚ))) := by
@@ -81,7 +82,7 @@ theorem rescale_start {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
   have p0 : (p:ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
   have hm (i : ℕ) (hi : i ≤ m) (hd : p ∣ i) : S u i w = 0 := by
     obtain ⟨d,rfl⟩ := hd
-    have ht := hz.moments d ((Nat.le_div_iff_mul_le hp.pos).mpr (by rwa [mul_comm]))
+    have ht := hmom d ((Nat.le_div_iff_mul_le hp.pos).mpr (by rwa [mul_comm]))
     unfold S w
     simp only [div_eq_mul_inv]
     rw [he]
@@ -99,11 +100,11 @@ theorem rescale_start {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
     intro b hb
     split
     · rename_i e
-      exact hz.support b hb ((Nat.le_div_iff_mul_le hp.pos).mpr (e.trans_le hv))
+      exact hs b hb ((Nat.le_div_iff_mul_le hp.pos).mpr (e.trans_le hv))
     · rfl
   · apply Int.cast_injective (α:=ℚ)
     simpa [Q] using (he (fun _ => 1)).trans (by simpa using hz')
-  · intro q hq'
+  · intro q _
     unfold L
     rw [he]
     have h : (∑ b ∈ Icc 1 B, (z b:ℚ) * ((b*p).factorization q:ℚ)) =
@@ -114,7 +115,8 @@ theorem rescale_start {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
       intro b hb
       have hb' : b ≠ 0 := Nat.ne_of_gt (mem_Icc.mp hb).1
       rw [Nat.factorization_mul hb' hp.ne_zero, add_apply, Nat.cast_add, mul_add]
-    rw [h,hz.logs q hq',hz',zero_mul,add_zero]
+    rw [h,hz',zero_mul,add_zero]
+    rfl
   · unfold J
     simp only [div_eq_mul_inv]
     rw [he,Finset.mul_sum]
@@ -129,6 +131,18 @@ theorem rescale_start {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
       rw [hm i hi hd]
       simp [Local,hp.not_dvd_one]
     exact rescale_rest hp hu hq hd
+
+/-- The data required before applying the first lifting criterion in Lemma 3.3. -/
+theorem rescale_start {B u p m : ℕ} (hp : p.Prime) (hu : B*p ≤ u)
+    {z : Vec} (hz : Admissible B (m/p) z) (hq : Q B z = 0) :
+    let w := rescale B p z
+    (∀ v ∈ Icc 1 u, v ≤ m → w v = 0) ∧ Q u w = 0 ∧
+    (∀ q : ℕ, q.Prime → L u q w = 0) ∧ height u w ≤ height B z ∧
+    (p:ℚ)^2 * J u w = J B z ∧
+    (∀ i ≤ m, p ∣ i → S u i w = 0) ∧
+    (∀ i ≤ m, Local p (S u i w / (p:ℚ))) := by
+  obtain ⟨hs,hm,hl,hh,hj,hv,hd⟩ := rescale_data hp hu hz.support hz.moments hq
+  exact ⟨hs,hm,fun q h => (hl q h).trans (hz.logs q h),hh,hj,hv,hd⟩
 
 /-- A single threshold works for all 23 short systems, simultaneously
     controlling the height and excluding bad numerator and denominator primes. -/
