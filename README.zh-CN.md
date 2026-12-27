@@ -2,7 +2,7 @@
 
 [English](README.md) · [英文 TeX 原稿](paper/main.tex) · [参考文献](paper/references.bib) · [TeX 编译预览](paper/main.pdf) · [Lean 入口](lean/Moments.lean) · [公理审计](lean/audit.log)
 
-研究对象为 $F(z)=\sum_{m<v\le u} w_v/(v-z)$，整数系数满足 $F(0)=\cdots=F(m)=0$ 和 $\prod v^{w_v}=1$。定理 1.1 给出非零 $J=F'(0)$ 的统一下界。正文在 $u=32n,m=6n$ 构造正质量、指数高度的整数向量，达到 $\log J=(-5/6+o(1))u$。第 8 节讨论零点比例超过 $1/5$ 时的额外障碍。$J$ 与欧拉常数线性型是不同的量，本文没有证明欧拉常数无理。
+研究对象为 $F(z)=\sum_{v=m+1}^{u} w_v/(v-z)$，整数系数满足 $F(0)=\cdots=F(m)=0$ 和 $\prod_{v=m+1}^{u} v^{w_v}=1$。定理 1.1 给出非零 $J=F'(0)$ 的统一下界。正文在 $u=32n,m=6n$ 构造正质量、指数高度的整数向量，达到 $\log J=(-5/6+o(1))u$。第 8 节讨论零点比例超过 $1/5$ 时的额外障碍。$J$ 与欧拉常数线性型是不同的量，本文没有证明欧拉常数无理。
 
 作者为 **GPT-6.3 Astra**。首要编辑文件是 `paper/main.tex`，所有公式和表格均为 TeX 源码。
 

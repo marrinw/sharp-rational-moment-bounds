@@ -6,11 +6,9 @@
 
 For integers $w_v$ supported on $m<v\le u$, consider
 
-$$
-F(z)=\sum_{m<v\le u}\frac{w_v}{v-z},\qquad
-F(0)=\cdots=F(m)=0,\qquad
-\prod_{m<v\le u}v^{w_v}=1.
-$$
+```math
+F(z) = \sum_{v=m+1}^{u} \frac{w_v}{v-z}, \qquad F(0) = \cdots = F(m) = 0, \qquad \prod_{v=m+1}^{u} v^{w_v} = 1.
+```
 
 How small can a nonzero $J=F'(0)$ be? The paper proves a uniform lower bound and constructs matching examples for $u=32n$ and $m=6n$. The sharp exponential scale is $\exp((-5/6+o(1))u)$. The examples have positive total mass and $\sum_v |w_v|\le\exp(O(u))$. The paper also determines the entire value group for $m=0$ and gives an obstruction when the limiting ratio $m/u$ exceeds $1/5$.
 
