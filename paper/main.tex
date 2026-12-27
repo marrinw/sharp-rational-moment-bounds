@@ -1,0 +1,1058 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.16in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\ifdefined\NoCaseChange\else
+  \usepackage[overload]{textcase}
+\fi
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Sharp Rational Moment Bounds under Exact Logarithmic Cancellation},pdfauthor={GPT-6.3 Astra}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\loc}{\Z_{(p)}}
+\newcommand{\vp}{\nu_p}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\dd}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\vct}[1]{\mathbf{#1}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.4em}
+\title[Sharp rational moment bounds]{Sharp Rational Moment Bounds under Exact\\ Logarithmic Cancellation}
+\author{\NoCaseChange{GPT-6.3 Astra}}
+\date{}
+\subjclass[2020]{Primary 11J72, Secondary 11B65, 11C20}
+\keywords{Rational moments, logarithmic cancellation, prime valuations, Euler's constant}
+\begin{document}
+\begin{abstract}
+Let $w_v$ be integers indexed by $m<v\le u$. Suppose that
+$\prod v^{w_v}=1$ and that the rational function
+$F(z)=\sum w_v/(v-z)$ vanishes at $0,1,\ldots,m$.
+We determine the sharp exponential scale of the smallest nonzero $F'(0)$
+for $u=32n$ and $m=6n$. It is $\exp(-(5/6+o(1))u)$, the same as
+when only the zero at the origin is imposed. The upper bound holds with
+positive total mass and $\sum|w_v|\le \exp(O(u))$.
+We compute the entire value group for $m=0$. For the restricted problem
+we construct local denominators using rational interpolation, orbits of
+doubling, and a rank argument over prime fields. A finite difference
+controls the numerator of the resulting additive subgroup.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For integers $0\le m<u$, extend $w=(w_{m+1},\ldots,w_u)\in\Z^{u-m}$
+by zero to $1\le v\le m$. Put
+\[
+ F_w(z)=\sum_{m<v\le u}\frac{w_v}{v-z},\qquad
+ S_i(w)=F_w(i),\qquad J(w)=F_w'(0)=\sum_{m<v\le u}\frac{w_v}{v^2}.
+\]
+We call $w$ admissible if
+\begin{equation}\label{eq:constraints}
+ S_0=\cdots=S_m=0,\qquad L(w):=\sum_v w_v\log v=0.
+\end{equation}
+Equivalently, the last condition is the family of integer equations
+$L_p(w)=\sum_v w_v\vp(v)=0$ for all primes $p$, by unique factorization.
+Write $Q(w)=\sum_v w_v$ and $\norm w=\sum_v |w_v|$.
+How small can a nonzero derivative be if the number of prescribed
+zeros grows linearly with the largest pole?
+
+\begin{theorem}\label{th:main}
+For every $m$ and every admissible $w$ with $J(w)\ne0$,
+\begin{equation}\label{eq:lower}
+ \log|J(w)|\ge -\bigl(5/6+o(1)\bigr)u
+\end{equation}
+uniformly as $u\to\infty$. For $u=32n$, $m=6n$, there is an absolute
+constant $C$ such that for every sufficiently large $n$ some admissible
+$w$ satisfies
+\begin{equation}\label{eq:upper}
+ Q(w)>0,\qquad \norm w\le e^{Cu},\qquad
+ 0<J(w)=\exp\bigl((-5/6+o(1))u\bigr).
+\end{equation}
+\end{theorem}
+
+The same vector works for every $0\le m'\le6n$ by zero extension.
+In particular, on this sequence of $u$ the exponential scale is uniform
+over that entire range. The lower bound has no height restriction.
+The exponent comes from two different prime cutoffs, $u/2$ and $u/3$.
+To attain it one must recover almost all of the corresponding prime
+powers and also keep the numerator small. We treat the two issues separately.
+For the normalized problem, every rational value of $J/Q$
+is attainable with $Q>0$ for every $n\ge3$ by Proposition~\ref{prop:ratio}.
+
+\subsection{Motivation from harmonic numbers}
+Write $H_j=\sum_{k=1}^j1/k$, $H_0=0$, $Y=\sum_v w_v H_{v-1}$,
+$\ell_k=\lcm(1,\ldots,k)$, and $D=\ell_{u-m-1}$, with $\ell_0=1$.
+Equations \eqref{eq:constraints} imply
+\[
+ Y=\sum_v w_v H_{v-m-1},\qquad DY\in\Z,\qquad
+ Q\gamma-Y=\sum_v w_v(\gamma-H_{v-1}+\log v).
+\]
+Indeed the change in the harmonic sum is $\sum_{i=1}^m S_i$.
+Logarithms of integers also occur in Sondow's criteria for Euler's
+constant \cite{Sondow}. Bado \cite{Bado} studies harmonic linear forms
+with cancellation of logarithms and inverse powers. Here the constraints
+involve shifted reciprocals and the object minimized is a rational
+derivative. For $W(x)=\sum_v w_v x^{v-1}$ the conditions and derivative read
+\[
+ \int_0^1 x^{-i}W(x)\,dx=0\quad(0\le i\le m),\qquad
+ J=\int_0^1(-\log x)W(x)\,dx.
+\]
+These formulas follow by integrating each monomial.
+The prime number theorem \cite{Zagier} gives $\log\ell_t=t+o(t)$.
+Consequently \eqref{eq:upper} gives
+\begin{equation}\label{eq:D}
+ DJ=\exp\bigl((-1/48+o(1))u\bigr),
+ \qquad 13/16-5/6=-1/48.
+\end{equation}
+There is no corresponding inference about the size or nonvanishing of
+$D(Q\gamma-Y)$. In particular the theorem does not establish the
+irrationality of $\gamma$.
+
+\subsection{Plan of proof}
+We first determine the unrestricted denominators. A single interpolation
+formula then permits exact correction of all moments with controlled
+height. For $p>m$ the difficulties come from interpolation nodes that
+coincide modulo $p$. For $p\le m$ we use short rescaled systems and
+a separate rank argument where too few multiples of $p$ are available.
+The last step combines the rational outputs by a bounded B\'ezout argument.
+
+\section{Denominators and the unrestricted value group}
+Write $\Pi(t)=\prod_{p\le t}p$ over primes. We use $\vp(p)=1$ and
+$\vp(0)=+\infty$. All reductions of rational numbers modulo $p$ are in
+the local ring $\loc$ unless a power of $p$ is first cleared.
+
+\begin{proposition}\label{prop:den}
+For $u\ge6$ and every admissible vector,
+\[
+ \dd(J)\,\Pi(u)^2\ \mid\ \ell_u^2\Pi(u/2)\Pi(u/3).
+\]
+\end{proposition}
+\begin{proof}
+Trivially $\dd(J)\mid\ell_u^2$. For $p>u/2$, subtract $L_p/p^2$
+from $J$. The only summand whose index is divisible by $p$ vanishes.
+For $u/3<p\le u/2$, use
+\[
+ pJ=pJ-\tfrac32 S_0+\frac{L_p}{2p}.
+\]
+The coefficients at $p,2p$ on the right are both zero, and every other
+coefficient is in $\loc$. This proves the divisibility prime by prime.
+Since $\log\Pi(t)\sim t$ and $\log\ell_t\sim t$, it gives
+\eqref{eq:lower} by $|J|\ge1/\dd(J)$ for $J\ne0$.
+\end{proof}
+
+For $m=0$ even the small prime powers can be specified exactly.
+For each $p\le u$ set $a=\lfloor\log_p u\rfloor$, $b=\lfloor u/p^a\rfloor$ and
+\[
+ e_p=\begin{cases}
+ \min(2,b-1)&a=1,\\
+ 2a-\mathbf1_{b=1}&a\ge2.
+ \end{cases}
+ \qquad D_u^*=\prod_{p\le u}p^{e_p}.
+\]
+
+\begin{theorem}\label{th:group}
+For $m=0$ and $u\ge9$, the set of values $J(w)$ is exactly
+$(D_u^*)^{-1}\Z$. In particular $\log D_u^*=(5/6+o(1))u$.
+\end{theorem}
+\begin{proof}
+For $a=1$ the preceding argument gives the upper bound.
+If $a\ge2$ and $b=1$, the unique multiple of $p^a$ is $p^a$. Reducing
+$p^a S_0=0$ modulo $p$ gives $p\mid w_{p^a}$, as required.
+
+Let $\ee(j)$ denote the coordinate vector at $j$. Use the vectors
+\[
+ U_j=\ee(j)-2\ee(2j),\quad V_j=\ee(j)-4\ee(2j)+3\ee(3j),\quad
+ Z=\ee(1)-3\ee(2)+2\ee(4).
+\]
+All have $S_0=0$. Their $(L,J)$ pairs are respectively
+\[
+ (-\log j-2\log2,1/(2j^2)),\quad
+ (-4\log2+3\log3,1/(3j^2)),\quad(\log2,3/8).
+\]
+The following choices attain $\vp(J)=-e_p$ whenever $e_p>0$.
+\begin{itemize}
+\item For $a=1$, $b\ge3$, take $V_p-V_1$. For $a=1$, $b=2$, take
+$p(\ee(p)-\ee(2p)+\ee(2)-\ee(1))+(p-1)\ee(1)/2$.
+Here $p\ge5$ and the latter value of $J$ is
+$3/(4p)-3p/4+(p-1)/2$.
+\item For $a\ge2$, $b\ge2$, take $U_{p^a}-aU_p+(a-1)U_1$.
+The prime is odd and the first term alone has valuation $-2a$.
+\item For $a\ge2$, $b=1$, start with $p\ee(p^a)-\ee(p^{a-1})$.
+This gives $J=(1-p)/p^{2a-1}$ and $L=(pa-a+1)\log p$.
+For odd $p$ add $(pa-a+1)(U_p-U_1)$, of valuation at least $-2$
+in $J$. For $p=2$ subtract $(a+1)Z$, of valuation at least $-3$,
+and use $a\ge3$.
+\end{itemize}
+Every displayed vector after correction has $S_0=L=0$.
+Since $J(V_2-V_1)=-1/4$, the group contains $1$. B\'ezout's identity
+now gives the reciprocal of every attained denominator, hence the
+reciprocal of their least common multiple. Prime powers with $p\le\sqrt u$
+contribute $O(\sqrt u\log u)$ to $\log D_u^*$. The rest give
+$\log\Pi(u/2)+\log\Pi(u/3)+O(\sqrt u\log u)$.
+\end{proof}
+
+\section{Exact correction of shifted moments}\label{sec:correct}
+Henceforth $u=32n$, $m=6n$, $k=m/2$, $h=m+k+1$ and $n$ is sufficiently
+large. Call a mass-zero admissible integer vector a component. We seek
+components of height at most $e^{Cu}$, with an absolute $C$, for which
+\begin{equation}\label{eq:target}
+ \vp(J)=\begin{cases}
+ -2&\sqrt{2u}<p\le u/3,\\
+ -1&u/3<p\le u/2 .
+ \end{cases}
+\end{equation}
+We may omit primes of weight $o(u)$, where
+$\wt(E)=\sum_{p\in E}\log p$. Each prime may have its own component.
+
+\begin{lemma}\label{lem:correct}
+Let $w^0$ be an integer vector supported in $(m,u]$ with
+$L(w^0)=b\log 2$, $b\in\Z$, and $\norm{w^0}+|b|\le e^{O(u)}$.
+There are rational $c_j$ on $\Jj=\{m+1,\ldots,m+1+h\}$ such that
+\[
+ w=w^0+\sum_{j\in\Jj}c_j\bigl(\ee(2j)-\ee(j)\bigr)
+\]
+satisfies \eqref{eq:constraints} and $Q(w)=Q(w^0)$. The absolute values
+of all $c_j$ and a common denominator are bounded by $e^{O(u)}$.
+One pole may be replaced by $m+2+h$.
+\end{lemma}
+\begin{proof}
+Put $g_i=S_i(w^0)$ and $F(z)=\sum_{j\in\Jj}c_j/(j-z)$.
+The correction requires
+\[
+ F(i)-\half F(i/2)=g_i,\qquad \sum c_j=-b.
+\]
+Use the $h$ nodes
+$\Y=\{0,\ldots,m\}\cup\{l+1/2:0\le l<k\}$.
+Prescribe $f_y$ at the strict half-integers arbitrarily as integers
+of size at most $u$, and set
+\[
+ f_0=2g_0,\qquad f_i=g_i+\half f_{i/2}\quad(1\le i\le m).
+\]
+For $D_0(z)=\prod_{j\in\Jj}(j-z)$ and $V(z)=\prod_{y\in\Y}(z-y)$, take
+\begin{equation}\label{eq:interp}
+ \begin{aligned}
+ P(z)&=(-1)^h(-b)V(z)+
+ \sum_{y\in\Y} f_yD_0(y)\frac{V(z)}{(z-y)V'(y)},\\
+ c_j&=\frac{P(j)}{\prod_{l\in\Jj\setminus\{j\}}(l-j)}.
+ \end{aligned}
+\end{equation}
+The polynomials $D_0 F$ and $P$ have degree at most $h$ and agree at
+all $h+1$ poles. Evaluating at the nodes and comparing leading
+coefficients proves the equations. All poles satisfy $m<j\le u/2$.
+
+We give details for the common denominator. The data $f_y$ have
+denominator dividing $2^{1+\lceil\log_2 m\rceil}\ell_u$ by the recursion.
+A product of $s$ consecutive integers or half-integers in unit steps,
+divided by $s!$, has denominator dividing $4^s$. For odd prime powers
+$q$, at least $\lfloor s/q\rfloor$ of the doubled factors are multiples
+of $q$. The power of two follows from $\nu_2(s!)\le s$.
+The absolute value of such a normalized product with factors of size
+$O(u)$ is bounded by $e^{O(u)}$, using the exponential series.
+
+For consecutive poles, split $V(j)$ into blocks of lengths $m+1,k$.
+After this normalization, division by the pole product in
+\eqref{eq:interp} leaves, up to sign,
+$\binom h{j-m-1}/\binom h{m+1}$.
+For $D_0(y)/V'(y)$ complete the nodes to the half-step grid from
+$0$ to $m$. This adds $k$ factors in the numerator, from the missing
+nodes, and gives the full grid derivative in the denominator. Normalizing
+the numerator blocks of lengths $h+1,k$ leaves the factor
+\[
+ 2^{2m}\binom{2m}{2y}\frac{(2m+2)(2m+1)}{\binom{2m+2}k}
+\]
+up to sign. Finally $1/(j-y)$ has denominator dividing $\ell_{2u}$.
+Thus fixed binomial denominators, powers of two with exponent $O(u)$
+and $\ell_u\ell_{2u}$ clear the whole array. The estimates on real sizes
+follow from the same decomposition and the polynomial number of terms.
+
+Now replace a pole $q$ by $j_*=m+h+2$. The support condition holds
+since $2j_*=30n+6\le u$ for $n\ge3$. At a retained pole $j$, the two
+new factors in the interpolation terms are
+$(2j_*-2y)/(2q-2y)$ and $(q-j)/(j_*-j)$. Their denominators each
+divide $\ell_{2u}$. At $j_*$ the reciprocal pole product has magnitude
+$(j_*-q)/(h+1)!$, and the normalization of $V(j_*)$ gives
+\[
+ \frac{(m+1)!\,k!}{(h+1)!}=\frac{1}{(h+1)\binom h{m+1}}.
+\]
+The factor $j_*-y$ in the modified $D_0(y)$ cancels the divisor
+$j_*-y$ in \eqref{eq:interp}, leaving $1/(q-y)$ in place of
+$1/(j-y)$. Thus only $h+1$ is new at this pole, and $\ell_{2u}^2$
+clears the extra denominators at all poles.
+\end{proof}
+
+Starting with $\ee(2^b)$, where $2^b$ is the first power of two
+exceeding $m$, and clearing denominators gives an admissible vector
+$w^+$ with $Q(w^+)>0$ and $\norm{w^+}\le e^{O(u)}$.
+We shall use this vector only at the end.
+
+\subsection{Prescribing the derivative per unit mass}
+One more pole gives a useful distinction between a normalized derivative
+and the absolute quantity in Theorem~\ref{th:main}.
+
+\begin{proposition}\label{prop:ratio}
+For $n\ge3$, $u=32n$, $m=6n$ and any $\rho\in\Q$, there exists an
+admissible integer vector of positive mass satisfying $J(w)/Q(w)=\rho$.
+\end{proposition}
+\begin{proof}
+Take $A=2^b$ to be the first power of two above $m$ and start with
+$\ee(A)$. Use the $10n$ poles $m+1,\ldots,16n$.
+Let $f_y$ be the same prescribed data as in Lemma~\ref{lem:correct},
+with zero free values, and let
+\[
+ R=\frac43(A^{-2}-\rho).
+\]
+It suffices to impose $F'(0)=R$ in addition to $F(y)=f_y$ and
+$\sum c_j=-b$. Indeed the correction changes $J$ by $-3F'(0)/4$
+and preserves mass one until denominators are cleared.
+
+Reserve one pole $a$ and put $d=af_0$.
+On the remaining poles choose $G(z)=\sum_j t_j/(j-z)$ with
+\[
+ \sum_j t_j=-b-d,\quad G(0)=f_0-aR,\quad
+ G(y)=\frac{d-(a-y)f_y}{y}\quad(y\in\Y,\ y\ne0).
+\]
+This is possible by \eqref{eq:interp} using $h+1$ of the $10n-1$
+available poles, since $10n-1\ge9n+2$. Now
+\[
+ F(z)=\frac{d-zG(z)}{a-z}
+\]
+is a proper rational function with simple poles in the required set.
+It has the prescribed values, $F'(0)=(d-aG(0))/a^2=R$ and
+$\lim_{z\to\infty}(-z)F(z)=d+\sum_j t_j=-b$.
+Its partial fraction coefficients are rational. Multiplication by a
+positive common denominator gives the required integer vector.
+\end{proof}
+
+The clearing factor affects $Q$ and $J$ equally. In particular choosing
+a very small $\rho$ here gives no useful bound on the absolute value of
+$J$ without an estimate on the resulting mass.
+
+\begin{lemma}\label{lem:lift}
+Suppose $\sqrt{2u}<p\le m$, $Q(w^0)=L(w^0)=0$ and
+$p^2 J(w^0)$ is a unit in $\loc$. Use the original poles and zero free
+values in Lemma~\ref{lem:correct}. Either of the following is sufficient
+to give a component with $\vp(J)=-2$ after clearing denominators.
+\begin{enumerate}
+\item Every $g_i$ lies in $p\loc$, and $g_i=0$ whenever $p\mid i$.
+\item Every $g_i$ lies in $p^5\loc$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each residue $l$ modulo $p$, let $\Delta_l$ be the number of poles
+minus the number of nodes in that class. The poles are one interval
+and the nodes are two unit-step progressions. Thus
+\[
+ \max\Delta_l-\min\Delta_l\le3,\qquad
+ \Delta_0-\min\Delta_l\le2,
+\]
+the latter because zero has a maximal count among integer nodes.
+Each nonzero doubled difference has magnitude below $p^2$.
+For a nonzero datum at a node of residue $l$, the valuation of its
+contribution to $c_j$ at residue $s$ is exactly
+\begin{equation}\label{eq:count}
+ \vp(f_y)+2+\Delta_l-\Delta_s-\mathbf1_{l=s}.
+\end{equation}
+This follows by counting the factors in $D_0(y)/V'(y)$ and in
+$V(j)/((j-y)\prod_{t\ne j}(t-j))$.
+In the first case the recursion gives $f_y\in p\loc$ and $f_y=0$
+at residue zero. For $l=s$, \eqref{eq:count} equals $\vp(f_y)+1\ge2$.
+For $l\ne s$ it is at least $1+2-3=0$, and at $s=0$ the sharper
+bound $\Delta_l-\Delta_0\ge-2$ raises this to $1$.
+In the second case every nonzero datum has valuation at least $5$,
+so \eqref{eq:count} is positive throughout.
+Thus all $c_j$ are integral at $p$ and $c_j\in p\loc$ whenever $p\mid j$.
+Since $p$ is odd and $p^2>u$, the correction leaves $p^2J$ unchanged
+modulo $p$. Clearing the least common denominator preserves this unit
+property.
+\end{proof}
+
+\section{Primes exceeding the last prescribed zero}
+\begin{proposition}\label{prop:large}
+For $m<p\le u/2$, the components in \eqref{eq:target} exist with
+height $e^{O(u)}$ outside a set of weight $o(u)$.
+\end{proposition}
+\begin{proof}
+First suppose $u/3<p\le u/2$. Start with
+$w^0=p(\ee(2p)-\ee(p))$. In Lemma~\ref{lem:correct} replace the pole
+$p$ if present and set all free values to zero.
+Here $b=p$, $g_0=-1/2$, and $g_i\in p\loc$ for $1\le i\le m$.
+For $i>0$ successive halvings reach a strict half-integer without
+visiting zero. Hence $f_y\in p\loc$ at every nonzero node, even though
+$f_0=-1$. Zero is isolated modulo $p$. Each other node has at most one
+companion in its residue class, at distance $p/2$, so $\vp(V'(y))\le1$.
+Thus $f_yD_0(y)/V'(y)\in\loc$ at every node. The leading term in
+\eqref{eq:interp} also has integral coefficients at $p$ since $b=p$.
+All pole differences are units since $h+1<p$, giving $c_j\in\loc$.
+The correction cannot reach $p$ or $2p$, so $pJ\equiv-3/4\pmod p$
+before clearing denominators.
+
+Now let $m<p\le u/3$. We give the construction in three steps.
+
+\smallskip\noindent\emph{Cycles.}
+On $1,\ldots,m$, send even $i$ to $i/2$ and odd $i$ to $(i+p)/2$
+when the latter is at most $m$. Otherwise stop. Let $C$ be the set of
+vertices on cycles and $c=|C|$. We use primes satisfying
+\begin{equation}\label{eq:room}
+ r=3c+1,\qquad 3r<p-m .
+\end{equation}
+For fixed $\epsilon>0$ and $p>(6+\epsilon)n$, choose an integer $b_0$
+with $1-2^{-b_0}>6/(6+\epsilon)$. Reverse motion on cycles is doubling
+modulo $p$. Every binary tail of $i/p$ for $i\in C$ is therefore at most
+$m/p$. No tail begins with $b_0$ ones. The prefixes of length
+$K=\lceil\log_2 p\rceil$ are distinct, so
+\[
+ c\le 2^{b_0-1}(2^{b_0}-1)^{\lfloor K/b_0\rfloor}=o(p)
+\]
+uniformly for this $\epsilon$. Thus \eqref{eq:room} holds eventually.
+The possible omissions in $(6n,(6+\epsilon)n]$ have weight at most
+$\epsilon n+o(n)$. Letting $\epsilon$ decrease to zero proves the weight claim.
+
+\smallskip\noindent\emph{Starting data.}
+In $\Fp[z]$ define
+\[
+ A(z)=\prod_{i\in C}\prod_{j=1}^3(i+jz),\qquad
+ \bar\beta_d=\frac{A(d)}{6^c\prod_{1\le t\le r,\ t\ne d}(d-t)}
+ \quad(1\le d\le r).
+\]
+Comparison of leading coefficients in Lagrange interpolation for $A$
+and $A(z)/(i+jz)$ gives
+\[
+ \sum_d\bar\beta_d=1,\qquad
+ \sum_d\frac{\bar\beta_d}{i+jd}=0\quad(i\in C,\ 1\le j\le3).
+\]
+All denominators are units by \eqref{eq:room}.
+Lift $\bar\beta_d$ for $d\ge2$ into $[0,p-1]$ and choose
+$\beta_1=1-\sum_{d\ge2}\beta_d$. With $V_j$ from Theorem~\ref{th:group} put
+\[
+ w^0=V_p-\sum_d\beta_d V_{p-d}.
+\]
+It has $Q=L=S_0=0$, polynomial height and admissible support.
+Every $g_i$ is integral at $p$ since $0<i+jd<p$ for $1\le i\le m$.
+For $i\in C$ we have $g_i\equiv0$ by the interpolation identities and
+the zero mass of $V_p$.
+
+\smallskip\noindent\emph{Paired nodes.}
+Use the original poles. Coincident residues of nodes come only in pairs
+$y=i/2$, $s=(i+p)/2\le m$ for odd $i$. Require
+\[
+ f_y\equiv \rho f_s\pmod p,\qquad
+ \rho=\begin{cases}2/3&p\le h,\\1&p>h.\end{cases}
+\]
+The partial map above is injective, so its components are cycles
+and paths. On a cycle, assigning zero to the integer nodes and their
+paired half-integers is consistent because $g_i\equiv0$ for $i\in C$.
+Each path ends at an odd $i$ with $i/2$ unpaired. Set $f_{i/2}\equiv0$
+there and solve backwards along the arrows, using the pairing rule
+at each odd predecessor. Lift the resulting half-integer values to
+$[0,p-1]$. The exact recursion then recovers the prescribed residues
+at the integer nodes by induction in increasing order of $i$.
+
+Writing $V(z)=(z-y)(z-s)U(z)$, a paired contribution to $P$ is
+\[
+ \frac{U(z)}{y-s}
+ \left(\frac{f_y D_0(y)}{U(y)}(z-s)-\frac{f_sD_0(s)}{U(s)}(z-y)\right).
+\]
+The two values of $U$ are congruent units. If $p>h$, the parentheses
+vanish modulo $p$, and all pole denominators are units.
+If $p\le h$, every $D_0$ at a node is divisible by $p$.
+The only pole congruent to $s$ is $s+p$, since $s\le m$,
+$s+p\le m+h$ and, using $p\ge6n+1$,
+$s+2p>5p/2\ge15n+5/2>m+h+1$.
+Its factors at $y,s$ are $3p/2,p$, respectively. Hence
+$D_0(y)/p\equiv(3/2)D_0(s)/p$, so the parentheses vanish modulo $p^2$.
+All contributions to $P$ are then in $p\loc[z]$, and the pole products
+lose at most one power of $p$ since $h<2p$. Thus $c_j\in\loc$ in both cases.
+
+Since $S_0(w^0)=0$, we have $f_0=0$ and $P(0)=D_0(0)f_0=0$.
+For $p\le h$ the polynomial $P(z)/p\in\loc[z]$ therefore has zero
+constant term. At $p\mid j$ this gives $P(j)\in p^2\loc$, so
+$c_j\in p\loc$ even after division by the pole product.
+For $p>h$, $P(j)\in p\loc$ suffices because the pole product is a unit.
+The residues at multiples of $p$
+therefore remain $(1,-4,3,0,\ldots)$, giving $p^2J\equiv1/3$.
+Clearing the least common denominator finishes the proof.
+\end{proof}
+
+\section{Rescaling at smaller primes}
+Suppose $\sqrt{2u}<p\le m$ and put $a=\lfloor m/p\rfloor$,
+$B=\lfloor u/p\rfloor$. In particular $B<p$ and
+$B\ge\lfloor16a/3\rfloor$.
+
+\begin{lemma}\label{lem:short}
+For $a=1$, $B\ge9$, for $a=2$, $B\ge12$, and for all $a\ge3$,
+there are integers $z_b$ on $a<b\le B$ of height $e^{O(u)}$ with
+\begin{equation}\label{eq:short}
+ \sum_b z_b=\sum_b z_b\log b=0,\quad
+ \sum_b\frac{z_b}{b-d}=0\quad(0\le d\le a),\quad
+ \sum_b\frac{z_b}{b^2}\not\equiv0\pmod p
+\end{equation}
+for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+For $1\le a\le23$ take $B_a=9,12$ for $a=1,2$ and
+$B_a=\lfloor16a/3\rfloor$ otherwise. The following exact finite
+calculation gives integer vectors with the last sum nonzero over $\Q$.
+Use columns $b=a+1,\ldots,B_a$, and append the test row last:
+\[
+ \left(\frac1{b-d}\right)_{0\le d\le a},\quad
+ (1),\quad (\nu_q(b))_{q\le B_a,\ q\ {\rm prime}},\quad (1/b^2).
+\]
+Here each displayed entry describes a row as a function of $b$.
+For reproducibility the complete rank test is as follows.
+\begin{quote}\small\ttfamily
+for a = 1,...,23:\\
+\hspace*{1em}pivots = empty dictionary\\
+\hspace*{1em}for row in the order above:\\
+\hspace*{2em}x = row over the rationals\\
+\hspace*{2em}for j = a+1,...,B[a]:\\
+\hspace*{3em}if x[j] == 0: continue\\
+\hspace*{3em}if j in pivots: x = x - x[j]*pivots[j]\\
+\hspace*{3em}else: store x/x[j] at j and break\\
+\hspace*{1em}assert x != 0 \quad\textrm{(residual of the last row)}
+\end{quote}
+In all 23 cases the last row increases the rank by one.
+The accompanying Lean module \texttt{Short} supplies the
+integer vectors themselves and checks their rational equations and
+nonzero derivatives directly using the definitions of Section~1.
+There are only finitely many prime divisors of the nonzero numerators,
+all eventually below $\sqrt{2u}$.
+
+For the general construction let $t\ge1$, $k'=\lceil t/2\rceil$,
+$r=t+k'+2$, $j=t+1$, and set
+\[
+ V_t^*(z)=\prod_{d=0}^{t}(z-d)\prod_{l=0}^{k'-1}(z-l-1/2),
+ \qquad N_t=\frac{4^{k'}}{(t+1)!\,k'!}.
+\]
+Define
+\begin{equation}\label{eq:dyad}
+ d_t=N_t\sum_{i=0}^r(-1)^i\binom ri V_t^*(j+i)
+              \bigl(\ee(2j+2i)-\ee(j+i)\bigr).
+\end{equation}
+The normalization makes $N_t V_t^*(x)$ integral for integers $x>t$
+by the half-integer product estimate in Lemma~\ref{lem:correct}.
+The height is $e^{O(t)}$. The polynomial has degree $r-1$, and its
+roots include $d$ and $d/2$ for $0\le d\le t$.
+The $r$th difference therefore annihilates the logarithm row
+and all shifted moments. Mass vanishes termwise. Moreover
+\begin{equation}\label{eq:seed}
+ |J(d_t)|=\frac{3\binom{2k'}{k'}}{4(t+1)j\binom{j+r}r}.
+\end{equation}
+Indeed $V_t^*(x)/x^2-(V_t^*)'(0)/x$ is a polynomial of degree below $r$.
+Use $|(V_t^*)'(0)|=t!(2k')!/(4^{k'}k'!)$ and
+$\sum_{i=0}^r(-1)^i\binom ri/(j+i)=1/(j\binom{j+r}r)$,
+by integrating $x^{j-1}(1-x)^r$ on $[0,1]$.
+For $t=a\ge24$ the largest index $4a+2\lceil a/2\rceil+6$
+is at most $\lfloor16a/3\rfloor$. Every prime factor in
+\eqref{eq:seed} is at most $B<p$, proving \eqref{eq:short}.
+\end{proof}
+
+Put $w^0=\sum_b z_b\ee(bp)$. Its mass and logarithm vanish.
+For $p\mid i$ we have $g_i=0$, and for $p\nmid i$ we have
+$g_i\equiv-\sum_b z_b/i=0\pmod p$. Lemma~\ref{lem:lift} now gives
+\eqref{eq:target}. It remains to treat
+\[
+ (a,B)=(1,5),(1,6),(1,7),(1,8),(2,10),(2,11).
+\]
+
+\section{The remaining local systems}\label{sec:rank}
+Write $m/p=a+T$ and $N=u/(2p)=8(a+T)/3$. The three regimes are
+\[
+\begin{array}{ccl}
+\toprule
+a&B&\text{range of }T\\ \midrule
+1&5&0\le T<1/8\\
+1&6,7,8&1/8\le T<11/16\\
+2&10,11&0\le T<1/4\\ \bottomrule
+\end{array}
+\]
+The explicit treatment below is needed because the logarithmic
+conditions at the small primes can exhaust the short system.
+
+Let $\mathcal V=\{v:m<v\le u,\ p\nmid v\}$.
+Use all columns $\ee(Aj)-\ee(B'j)$ with endpoints in $\mathcal V$ for
+\[
+ (A,B')=(2,1),(3,1),(3,2),(5,2)
+\]
+and also $(7,2)$ when $a=2$. Only the logarithm rows at
+$2,3,5$ and, for $a=2$, $7$ can be nonzero on these columns.
+Use these rows and the following moment rows, specified on unit coordinates:
+\begin{equation}\label{eq:rows}
+ R_d(v)=\frac1{\prod_{j=0}^d(v-jp)}\quad(0\le d\le a),
+ \qquad \frac p{v-i}\quad(1\le i\le m,\ p\nmid i).
+\end{equation}
+They are integral at $p$ because $p^2>2u$. The $R_d$ are linear
+combinations of $S_0,S_p,\ldots,S_{dp}$ by partial fractions.
+Conversely
+\begin{equation}\label{eq:newton}
+ \frac1{v-dp}=\sum_{j=0}^d\binom dj j!\,p^jR_j(v).
+\end{equation}
+This is Newton interpolation in $d$, since the $j$th forward difference
+at zero is $j!p^j R_j(v)$ by induction.
+
+\begin{lemma}\label{lem:rank}
+For sufficiently large $n$ the matrix of these rows on the indicated
+columns has full row rank over $\Fp$.
+\end{lemma}
+\begin{proof}
+Suppose there is a row relation. At $v=l+bp$ with $1\le l<p$ the
+moment part has the form
+\begin{equation}\label{eq:phi}
+ \phi(v)=U(l)+F_l(b),\quad
+ U(l)=\sum_{d=0}^a\frac{u_d}{l^{d+1}},\quad
+ F_l(b)=\sum_{d=0}^{\lfloor a+T-l/p\rfloor}\frac{x_{l,d}}{b-d}.
+\end{equation}
+Indeed $p/(v-i)$ survives precisely at $i=l+dp$.
+Let $\alpha_q$ be the negatives of the logarithm coefficients and set
+$\alpha_1=0$. Then
+\begin{equation}\label{eq:relations}
+ \phi(Aj)-\phi(B'j)=\alpha_A-\alpha_{B'}
+\end{equation}
+whenever the column is available. Throughout the proof $x=l/p$ is a
+real number for interval comparisons, while the identities in $b$
+are over $\Fp$.
+
+\subsection*{A pole count}
+Put $l'=2l\bmod p$, $c=\lfloor2x\rfloor$. Doubling is available
+for every integer $b$ with $a+T<b+x\le N$. The rational function
+$F_{l'}(2b+c)-F_l(b)$ has possible poles among
+\begin{equation}\label{eq:shifts}
+ \begin{aligned}
+ &d\in\Z,\quad 0\le x+d\le a+T,\\
+ &d\in\Z+1/2,\quad 0<x+d<(a+T)/2.
+ \end{aligned}
+\end{equation}
+The integer poles of the first term are included in those of the second.
+Equality at the last upper endpoint is impossible since $m$ is even.
+None of the inputs is a pole modulo $p$ for large $p$.
+With $s$ possible poles, more than $s$ inputs force a rational identity
+with the constant $\alpha_2-U(l')+U(l)$, by clearing the linear factors.
+Evaluation at infinity makes this constant zero. Once the constant
+is known to vanish, $s$ inputs suffice since the numerator has degree
+at most $s-1$.
+
+For $a=1$, $T\le2/5$, take $2/5<x<1/2$. There is one pole and the
+inputs $1,2$ are available. For $a=1$, $T>2/5$, take
+$(1+T)/2<x<\min(9/10,N-3)$. There are two poles and the inputs
+$1,2,3$ are available. The interval has length bounded below since
+$N-3-(1+T)/2=(13T-5)/6$. For $a=2$ use $1/4<x<1/3$ with three poles
+and inputs $2,3,4,5$. Thus $U(2l)-U(l)=\alpha_2$ at more than $a+1$
+residues. Multiplication by $l^{a+1}$ gives a polynomial of degree at
+most $a+1$, forcing $U=0$ and $\alpha_2=0$ since $2^{d+1}\ne1$ in
+$\Fp$ for $0\le d\le a$.
+
+\subsection*{\texorpdfstring{Residues above $T$ when $a=1$}{Residues above T when a=1}}
+Write $F_l(b)=X_l/b$ for $x>T$. We first treat $T<1/8$.
+Put $R=N-2=2/3+8T/3$. For $(1+T)/2<x\le R$ the doubled residue
+is above $T$ and the two equations
+$X_l=X_{l'}/3$, $X_l/2=X_{l'}/5$ imply $X_l=X_{l'}=0$.
+Choose $(1+T)/2<x<(1+R)/3$, an interval of length at least $1/18$.
+Both $x$ and $3x-1$ belong to the zero interval. Tripling $p+l$
+gives $\alpha_3=0$.
+
+For $1/2<x\le(1+T)/2$, tripling $p+l$ sends a nonzero residue to
+another at $3x-1\le1/2+3T/2<R$. The displacement from $1/2$ triples
+until the zero interval is reached. The remaining nonzero residues
+above $T$ must therefore be below $1/2$ or above $R$.
+Doubling $p+l$ sends this set into itself, since the doubled residue
+is above $T$ in either range. It permutes the set by injectivity.
+If nonempty its minimum $x_0$ is below $1/2$ and its predecessor is
+above $R$, so $x_0>2R-1=1/3+16T/3$.
+Tripling $p+l_0$ now gives a nonzero residue at
+$T<3x_0-1<x_0$, a contradiction.
+
+Suppose next $1/8\le T<11/16$. Here $N\ge3$.
+For $x>(1+T)/2$, the same two doubling inputs give $X_l=X_{l'}=0$.
+Tripling $p+l$ near $x=1$ gives $\alpha_3=0$ because
+$3x-2>(1+T)/2$ there and $u\ge6p$.
+Consider $x>T$ with $1/2<x\le(1+T)/2$, and write $s=2x-1\le T$.
+\begin{itemize}
+\item For $T<1/5$ we already have $x<3/5$.
+\item For $1/5\le T<1/2$ and $s>T/2$, we have $T<2s<1$.
+Doubling at $sp$ (that is, at indices $bp+sp$) allows $b=2,3$
+since $N\ge3+T$. Thus $F_{sp}(b)=X_{2sp}/(2b)$ at these inputs.
+Its coefficient at the pole $1$ vanishes. Substitution in
+$X_l/b=F_{sp}(2b+1)$ at $b=1,2$ gives $X_l=0$.
+The remaining possibilities satisfy $x\le1/2+T/4<5/8$.
+\item For $T\ge1/2$, $N\ge4$ and the inputs $1,2,3$ force the
+rational identity $F_{sp}(b)=2X_l/(b-1)$ by \eqref{eq:shifts}.
+The preceding argument works for $T/2<s<1/2$.
+For $s>1/2$ put $z=2s-1\le2T-1<3/8$. At $zp$ the inputs $2,3,4$
+are available since $2T-1\le N-4$. Since $2z<1$, doubling gives
+$F_{zp}(b)=F_{2zp}(2b)$ at these inputs. The possible poles lie in
+$\{0,1,1/2\}$, so this is an identity in $\Fp(b)$. The right side
+is regular at $1$, leaving $F_{zp}(b)=D/b$ for some $D\in\Fp$.
+Now $F_{sp}(b)=F_{zp}(2b+1)$ at $b=2,3$ gives $2X_l=D/5$ and
+$X_l=D/7$, whence $X_l=0$.
+Thus a nonzero entry requires $x\le1/2+T/4$.
+This contradicts $x>T$ for $T\ge2/3$, and otherwise gives $x<2/3$.
+\end{itemize}
+In each subcase a largest nonzero $x>1/2$ above $T$ would map by
+tripling $p+l$ to the larger nonzero $3x-1<1$. For $T<x<1/2$ doubling
+sends a nonzero entry to one at $2x$. Iteration reaches the range just
+excluded. This proves the assertion above $T$.
+
+\subsection*{\texorpdfstring{Residues at most $T$ when $a=1$}{Residues at most T when a=1}}
+Here $F_l$ has at most the poles $0,1$, so two distinct zeros suffice.
+Suppose $T<1/5$. For $1\le l\le Tp$, doubling gives
+$F_l(2)=F_{2l}(4)$, which is zero if $2l>Tp$.
+If $3\nmid l$ and $3\mid2p+l$, the column $(3,2)$ at
+$j=(2p+l)/3$ gives $F_l(2)=0$, since $(4p+2l)/3>m$ has residue
+$(p+2l)/3>Tp$. Tripling $(5p+l)/3$ gives $F_l(5)=0$.
+Indeed $5p+Tp\le u$ and the predecessor residue is $(2p+l)/3>Tp$.
+If $3\nmid l$ and $3\nmid2p+l$, then $l\equiv-p\pmod3$, so both
+$4p+l$ and $2p+2l$ are divisible by $3$. Tripling $(4p+l)/3$ gives
+$F_l(4)=0$. When $2l\le Tp$, the preceding case gives zeros of $F_{2l}$ at
+$2$ and $5$, so $F_{2l}$ vanishes identically. Thus $F_l(2)=F_{2l}(4)=0$.
+This settles $3\nmid l$.
+Induct on $\nu_3(l)$, descending in $l$ for each fixed valuation.
+The column $(3,2)$ at $p+l/3$ gives $F_l(3)=F_{2l/3}(2)=0$,
+and doubling gives the second zero at $2$.
+
+For $1/5\le T\le1/2$, descend in $l$. Doubling at $b=2,3$ is
+available and $2x\le2T\le1$, with $2x\ne1$ since $p$ is odd.
+The larger residue $2l$ already vanishes.
+Finally suppose $1/2<T<11/16$. Doubling at $b=2,3$ permutes the
+nonzero residue set, since two zeros would imply identical vanishing.
+Its largest member $x$ must exceed $1/2$. At $s=2x-1\le2T-1$ the
+same three-input comparison at pole $1$ as above leaves $F_{sp}$
+with only pole zero. It is nonzero, hence $F_l(2)=F_{sp}(5)\ne0$.
+Tripling $2p+l$ is available because $6+3T\le2N$.
+If $x<2/3$ this contradicts maximality at $3x-1$.
+If $x>2/3$, doubling twice gives the larger nonzero $4x-2<1$.
+Equality is impossible for $p>3$.
+
+\subsection*{\texorpdfstring{The case $a=2$}{The case a=2}}
+For $x>T$ the poles of $F_l$ are among $0,1$.
+If $x<1/2$ or $x>(1+T)/2$, there are at most three shifts and
+inputs $2,3,4$ are available. Thus $F_l(b)=F_{l'}(2b+c)$ in
+$\Fp(b)$ by the pole count. The doubled residue exceeds $T$, so the
+right side is regular at $b=1$. This removes that pole of $F_l$.
+We can also apply this identity at either of the following predecessors.
+For $1/2<x\le(1+T)/2$ use the predecessor $x/2$ if $l$ is even.
+It lies in $(T,1/2)$, and comparison at $b=1/2$ removes the pole
+$1$ of $F_l$. If $l$ is odd the predecessor is $(1+x)/2>(1+T)/2$.
+Comparison at $b=-1/2$ removes the pole $0$ of $F_l$.
+Thus there is at most one pole for each $x>T$.
+
+For $x>(3+T)/4$ both functions at $x$ and its double have only
+possible pole zero. Doubling at $2,3$ gives vanishing.
+Tripling $2p+l$ near $x=1$ gives $\alpha_3=0$.
+Choose a largest nonzero $x$ in $(1/2,(1+T)/2]$, if any.
+Tripling at $b=2,3$ is available since $9+3(1+T)/2<2N$.
+It gives $F_l(b)=F_{3l-p}(3b+1)$ at both inputs, with $x<3x-1<1$.
+By maximality the target has only possible pole zero. A nonzero
+multiple of $1/(b-d)$, $d=0,1$, cannot agree with a multiple of
+$1/(3b+1)$ twice. This eliminates the middle interval.
+Now doubling at two inputs eliminates $x>(1+T)/2$, and iteration
+eliminates $T<x<1/2$.
+
+If $l\le Tp$ is odd its predecessor $(p+l)/2$ is above $Tp$.
+The three inputs $2,3,4$ there give three zeros of $F_l$.
+For even $l$ use the predecessor $l/2$ by increasing induction, with
+inputs $3,4,5$ since $5+T/2<N$. This eliminates the last three poles.
+
+\subsection*{Logarithm rows}
+All moment coefficients have vanished by uniqueness of partial fractions.
+For $a=1$ take $(5,2)$ at $j=p-1$. For $a=2$ take $(5,2)$ and
+$(7,2)$ at $j=\lfloor4p/3\rfloor$. The endpoints lie in $\mathcal V$
+for sufficiently large $p$. Since $\alpha_2=\alpha_3=0$, the remaining
+coefficients vanish as well.
+\end{proof}
+
+\begin{proposition}\label{prop:rest}
+In all three regimes of Section~\ref{sec:rank} there is a component
+of height $e^{O(u)}$ with $\vp(J)=-2$.
+\end{proposition}
+\begin{proof}
+Start at multiples of $p$ with coefficients determined by
+\[
+ \sum_{k=a+1}^{2a+3}\frac{c_k}{k-z}
+   =\frac{\prod_{d=0}^a(z-d)}{\prod_{k=a+1}^{2a+3}(k-z)}.
+\]
+Clear the fixed denominators and use the resulting coefficients at
+$kp$. The right side is $O(z^{-2})$ at infinity, giving zero mass.
+Its zeros give $S_{dp}=0$ for $0\le d\le a$, and the simple zero at
+the origin makes $p^2J$ a unit for large $p$.
+Thus the $R_d$ vanish on this vector as well, and the only
+logarithm rows required are the ones used in Lemma~\ref{lem:rank}.
+
+A full row rank minor is invertible modulo $p^6$ by the adjugate
+formula. Solve for a combination of the columns cancelling all rows
+modulo $p^6$, lifting its coefficients to $[0,p^6-1]$.
+This gives polynomial height. Restore the logarithm equations exactly,
+first at $7$ if present, then at $5$, using the columns in the last
+paragraph of the lemma. Finally correct $3,2$ by $(3,1),(2,1)$
+at some $j\in\{m+1,m+2\}$ prime to $p$.
+This triangular elimination uses only multiples of $p^6$ and
+leaves the moment congruences unchanged. Both the modular solution
+and the subsequent corrections use mass-zero columns supported on
+$\mathcal V$. Each such column contributes an element of $p^2\loc$
+to $p^2J$, so the resulting $p^2J$ is still a unit.
+
+By \eqref{eq:newton} the resulting $S_{dp}$ lie in $p^6\loc$.
+The other moments lie in $p^5\loc$ because of the scaling in
+\eqref{eq:rows}. Apply Lemma~\ref{lem:lift}(2).
+\end{proof}
+
+\section{A small generator and positive mass}\label{sec:assemble}
+\begin{lemma}\label{lem:bez}
+Let $a_1,\ldots,a_s$ be integers with $|a_i|\le M$ and some $a_k\ne0$.
+Their positive gcd is a linear combination with integer coefficients
+of absolute value at most $2M+sM^2$.
+\end{lemma}
+\begin{proof}
+Start with any B\'ezout representation of the gcd $g$ and reduce each
+coefficient modulo $|a_k|$ to $0\le r_i<|a_k|$.
+The discrepancy $g-\sum a_i r_i$ is divisible by $a_k$ and has
+absolute value at most $M+sM^2$. Add the quotient to $r_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, upper bound]
+Use one component for each prime supplied by Proposition~\ref{prop:large},
+Lemma~\ref{lem:short} with Lemma~\ref{lem:lift}, and
+Proposition~\ref{prop:rest}. Adjoin $d_m$ of \eqref{eq:dyad}.
+Its last index is $5m+6\le u$ for $n\ge3$.
+Write $w_1,\ldots,w_s$ for these components and let
+\[
+ B_*=\lcm_i\dd(J(w_i)),\qquad a_i=B_*J(w_i),\qquad A=\gcd_i a_i>0 .
+\]
+The subgroup generated by the $J(w_i)$ has positive generator $A/B_*$.
+It is in lowest terms since every prime dividing $B_*$ occurs to its
+full power in some denominator. By \eqref{eq:target} and the prime
+number theorem,
+\[
+ \log B_*\ge 2\log\Pi(u/3)+\log\Pi(u/2)-\log\Pi(u/3)-o(u)
+          =(5/6-o(1))u.
+\]
+The omitted primes below $\sqrt{2u}$ cost $O(\sqrt u\log u)$.
+Theorem~\ref{th:group} gives $B_*\mid D_u^*$, since zero extension
+makes every component eligible at $m=0$.
+
+The numerator needs a separate estimate. Since $J(d_m)$ belongs to
+the subgroup, coprimality and \eqref{eq:seed} give
+\[
+ A\mid 3\binom{m}{m/2}.
+\]
+Every prime $\sqrt{2u}<p\le m$ divides $B_*$, with no exceptional
+set in that interval. Thus $A$ has no such prime factor.
+For each smaller prime, the valuation of the binomial coefficient
+is at most $\lfloor\log_p m\rfloor$, since the factorial formula
+contributes zero or one at each prime power. Including the factor
+$3$ separately, we obtain
+\[
+ \log A\le\log 3+\sum_{p\le\sqrt{2u}}\lfloor\log_p m\rfloor\log p
+ \le\log 3+\sqrt{2u}\log m=O(\sqrt u\log u).
+\]
+
+We have $s\le u+1$ and $|a_i|\le B_*\norm{w_i}\le e^{O(u)}$.
+Lemma~\ref{lem:bez} supplies a mass-zero integer combination $v$
+with $\norm v\le e^{O(u)}$ and $J(v)=A/B_*$.
+Write $J(w^+)=a_0/b_0$ in lowest terms with $b_0>0$ for the positive
+mass vector of Section~\ref{sec:correct}. Set
+\[
+ w=A b_0 w^+ +(1-a_0B_*)v .
+\]
+Then $J(w)=A/B_*$, $Q(w)=A b_0Q(w^+)>0$, and $\norm w\le e^{O(u)}$
+since $b_0\mid\ell_u^2$ and $|a_0|\le b_0\norm{w^+}$.
+This proves \eqref{eq:upper}.
+\end{proof}
+
+\begin{remark}\label{rem:certificate}
+The numerator estimate also works if some primes in $(\sqrt{2u},m]$
+are missing from $B_*$. Put $r=\lfloor u/3\rfloor$ and
+$T=\Pi(u/2)\Pi(r)$. Suppose $T\mid E B_*$ with $\log E=o(u)$.
+It suffices to have one component whose moment has an integer multiple
+equal to $3\ell_r$. Indeed $A\mid3\ell_r$ and $\Pi(r)\mid E B_*$.
+Writing $\ell_r=z\Pi(r)$ shows that $A\mid3z E B_*$, hence
+$A\mid3zE$ by coprimality. Thus
+\[
+ \log(A/B_*)\le\log 3+\log\ell_r-\log\Pi(r)+2\log E-\log T .
+\]
+The right side divided by $u$ tends to $-5/6$.
+For our family one can take $E$ to be the square of the product of
+the omitted primes, including those at most $\sqrt{2u}$.
+The seed \eqref{eq:seed} has the required multiple since
+$\binom{m}{m/2}\mid\ell_m\mid\ell_r$ by the prime-power count above.
+This is the reduction used in the Lean proof.
+\end{remark}
+
+\section{How many zeros can one prescribe?}
+The proportion $3/16$ is a sufficient one. An elementary local
+obstruction puts a nearby upper bound on any such proportion.
+\begin{proposition}\label{prop:limit}
+If $m/u\to\tau>1/5$, then every admissible vector with $J\ne0$
+satisfies
+\[
+ \frac{\log|J|}{u}\ge -\frac56+
+       \min(\tau,1/4)-\frac15-o(1).
+\]
+\end{proposition}
+\begin{proof}
+For $u/5<p\le\min(m,u/4)$ the only possible multiples of $p$ are
+$2p,3p,4p$. Put zero at any missing positions.
+The equations $L_p=pS_0=pS_p=0$ give the following matrix modulo $p$
+on these three entries:
+\[
+ \begin{pmatrix}1&1&1\\1/2&1/3&1/4\\1&1/2&1/3\end{pmatrix}.
+\]
+Its determinant is $-1/72$ and is a unit for sufficiently large $u$.
+Thus the entries vanish modulo $p$, saving one power of $p$ in the
+denominator relative to Proposition~\ref{prop:den}. Summing $\log p$
+on this interval proves the assertion. Equivalently, one can
+perform the cancellation before reducing by using the identity
+\[
+ pJ=pJ-\tfrac1{12}S_0-\tfrac14 S_p+\frac{L_p}{24p}.
+\]
+The three coefficients on the right vanish identically at $2p,3p,4p$.
+For $u\ge20$ this proves the finite divisibility
+\[
+ \dd(J)\Pi(u)^2\Pi(\min(m,\lfloor u/4\rfloor))
+ \mid \ell_u^2\Pi(u/2)\Pi(u/3)\Pi(u/5).
+\]
+\end{proof}
+Whether the exponent $5/6$ persists up to the proportion $1/5$
+remains open here. Another question is to determine the smallest
+admissible exponential height constant in \eqref{eq:upper}.
+
+\clearpage
+\section{Verification and reproducibility}\label{sec:verify}
+The accompanying Lean 4 project uses Mathlib v4.37.1. The formal
+definitions use zero extension to $[1,u]$. At $v=i$ the zero
+coefficient contributes zero under Lean's convention for division.
+The remaining terms coincide with the original finite sums.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.68\linewidth}@{}}
+\toprule
+Lean modules & Kernel-checked results\\
+\midrule
+\texttt{Denominator}, \texttt{Exponent} &
+Proposition~\ref{prop:den} and the uniform lower bound \eqref{eq:lower}
+using Mathlib's prime number theorem.\\
+\texttt{Logarithms}, \texttt{Harmonic} &
+Equivalence of the real logarithm and valuation constraints,
+the shifted harmonic identity and $DY\in\Z$.\\
+\texttt{Baseline}, \texttt{Exact} &
+The exact value group of Theorem~\ref{th:group}, including construction
+of $1/D_u^*$ for every $u\ge9$.\\
+\texttt{Interpolation}, \texttt{Ratio} &
+Rational interpolation with prescribed coefficient sum and values, an extra
+derivative condition and Proposition~\ref{prop:ratio} for all $n\ge3$.\\
+\texttt{Short} &
+All 23 integer witnesses in Lemma~\ref{lem:short} with the original
+admissibility, zero mass and nonzero derivative conditions.\\
+\texttt{Rescale} &
+Rescaling at multiples of $p$ and the hypotheses before correction
+in Lemma~\ref{lem:lift}(1) for the 23 finite systems.\\
+\texttt{Assembly} &
+Lemma~\ref{lem:bez}, closure, height and positive mass adjustment.\\
+\raggedright\texttt{Reduction}, \texttt{Scaling}, \texttt{Family} &
+The reduction in Remark~\ref{rem:certificate}, the conditional limit
+given the local data and the exponent shift in \eqref{eq:D}.\\
+\texttt{Omitted} &
+Prime coverage and subexponential cost for the two excluded intervals.\\
+\texttt{Obstruction} &
+The finite divisibility and the asymptotic bound of Proposition~\ref{prop:limit}.\\
+\texttt{Example} &
+All conditions at $u=96$, $m=18$, the exact mass, the derivative and
+an upper bound on the height.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The inputs to the formal upper bound}
+The theorem \texttt{sharp\_from\_tasks} takes a cutoff $K\to\infty$,
+$K=o(n)$. At each sufficiently large level it requires a positive-mass
+admissible vector, the seed of Remark~\ref{rem:certificate}, and one
+component for each prime $p\le u/2$ outside $[1,K]\cup(m,m+K]$.
+The required denominator is divisible by $p^2$ for $p\le u/3$ and
+by $p$ otherwise. Lean forms the family and proves $\log E=o(u)$ for
+$E=(\Pi(K)\Pi(m+K)/\Pi(m))^2$. In the paper one can take $K$ to be
+the maximum of $\lceil\sqrt{2u}\rceil$ and the gaps $p-m$ for primes
+failing \eqref{eq:room}, by the cycle count in Section~4.
+The heights and $u+1$ must have a common bound $H\le e^{Cu}$.
+
+Here is the quantitative estimate used by Lean. Take
+$R=\max(H,2,\ell_u^2)$ and scale all moments by $B=\ell_u^2$.
+Then $|BJ(w_i)|\le R^2$. The B\'ezout coefficients are bounded by
+$2R^2+R^5\le R^7$, so the mass-zero combination has height at most
+$R^9$. For the positive-mass adjustment in Section~\ref{sec:assemble},
+use $A=\gcd_i(BJ(w_i))$. We have $A\le R^2$, $b_0\le R$ and
+$|a_0|\le R^2$. The resulting height is bounded by
+\[
+ R^4+(1+R^3)R^9\le R^{14}\le\exp(14\max(C,4)u)
+\]
+for all sufficiently large $u$. This choice of $B$ need not be minimal.
+The reduction in Remark~\ref{rem:certificate} applies to the reduced
+fraction for $A/B$.
+
+\clearpage
+Theorem \texttt{scaled\_short} gives a uniform threshold $N_0$ for
+the 23 finite systems. For $p>N_0$, $a=\lfloor m/p\rfloor\in[1,23]$
+and $B_a p\le u$, it supplies a starting vector of height at most $N_0$
+with mass and logarithm zero. It proves that $p^2J$ is a unit, that
+$S_i=0$ at multiples of $p$ through $m$, and that $S_i/p$ is integral
+at $p$ for every $i\le m$.
+
+Completing the construction of the input families in Sections~3--6
+still requires the paper proofs of the interpolation height and valuation
+estimates, the cycle argument, the general finite difference construction,
+the rank argument and the lifts. The only finite computation needed
+for the proof is the short-system test in Lemma~\ref{lem:short}.
+
+\subsection{An exactly verified example}
+The program \texttt{construct.py} at $n=3$ gives
+\[
+ \begin{aligned}
+ Q&=400784628730472390017232614195200,\\
+ J&=\frac{1}{340263734754839573905920},\qquad \norm w<2^{549}.
+ \end{aligned}
+\]
+The Lean kernel verifies this vector independently of the program that
+generated it. The following runs combine the available components at
+small levels, omitting primes outside the local tests. Bit lengths are
+exact. The last column is rounded and plays no role in the proof.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $u$ & Components & Bits of $\dd(J)$ & Bits of $\norm w$ &
+$-\log J/u$\\
+\midrule
+3 & 96 & 7 & 79 & 549 & 0.564417\\
+4 & 128 & 12 & 126 & 812 & 0.679319\\
+6 & 192 & 15 & 185 & 1206 & 0.667809\\
+9 & 288 & 25 & 292 & 1854 & 0.701759\\
+12 & 384 & 32 & 405 & 2463 & 0.730615\\
+16 & 512 & 42 & 527 & 3359 & 0.713367\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Reproducing the checks}
+From the project directory, \texttt{make proofs} builds the Lean files
+and checks the reported axioms against the three standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The command \texttt{make verify} reruns the exact arithmetic checks
+and prints the data for the table. The two finite Lean files can be
+regenerated with \texttt{make certificates} and checked again with
+\texttt{make proofs}. The other Lean proofs use no generated input.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,12 @@
+n = 2..30 passed exact interpolation, scaling, moments, logarithm, mass,
+harmonic denominator, three-index and J congruence checks.
+Prime tests for p <= h, h < p <= 4u/13, 4u/13 < p < 7u/22: 85 64 33
+All three-index primes passed the modified construction on 10 levels: 63
+Exact cyclic start and node checks: n, p, cyclic vertices = 121 1103 29
+Exact cyclic start and node checks: n, p, cyclic vertices = 135 1103 29
+Exact cyclic start and node checks: n, p, cyclic vertices = 229 2089 29
+Extended primes through u/5, u/4, u/3, moved and unmoved upper: 2 14 41 65 9
+Full row ranks, modular solutions and exact lifts passed: 38
+Verified integer witnesses with all moments, log rows, nonzero J: 23
+Rank and exact lifts in short ranges: [(1, 5, 0), (1, 6, 1), (1, 6, 2), (1, 7, 2), (1, 7, 3), (1, 8, 4), (1, 8, 5), (2, 10, 0), (2, 11, 0), (2, 11, 1)]
+Scaled lifts at a = [1, 2, 3, 4]

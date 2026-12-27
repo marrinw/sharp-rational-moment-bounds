@@ -1,0 +1,6 @@
+n=3  u=96  components=7  omitted=[19, 23, 31]  A=1  B.bits=79  height.bits=549  -log(J)/u=0.564417
+n=4  u=128  components=12  omitted=[31]  A=1  B.bits=126  height.bits=812  -log(J)/u=0.679319
+n=6  u=192  components=15  omitted=[37, 43]  A=1  B.bits=185  height.bits=1206  -log(J)/u=0.667809
+n=9  u=288  components=25  omitted=[73]  A=1  B.bits=292  height.bits=1854  -log(J)/u=0.701759
+n=12  u=384  components=32  omitted=[73, 89, 127]  A=1  B.bits=405  height.bits=2463  -log(J)/u=0.730615
+n=16  u=512  components=42  omitted=[97, 127]  A=1  B.bits=527  height.bits=3359  -log(J)/u=0.713367
